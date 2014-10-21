@@ -1,0 +1,68 @@
+# Install Guide
+How to install the project.
+
+## Fedora / CentOS / Red Hat Linux / OpenSUSE
+
+### How to install PostgreSQL
+
+1. First, the following system requirements.
+
+    `$ sudo yum install postgresql-server postgresql-contrib postgresql-devel`
+
+2. Initialize the database.
+
+    `$ sudo postgresql-setup initdb`
+
+3. Run. Two options.
+
+a) As a service in the boot time.
+
+    $ sudo systemctl enable postgresql
+
+b) Manual.
+
+    $ sudo systemctl start postgresql //start
+    $ sudo systemctl stop postgresql //stop
+
+4. Create the username
+
+    # su - postgres
+    $ psql
+
+In the postgresql console type...
+
+    \password postgres //it's recommended set a password
+    CREATE USER vizard WITH PASSWORD 'machi';
+    CREATE DATABASE vizard_development OWNER vizard;
+    ALTER ROLE vizard WITH CREATEDB;
+
+* NOTE: the username, password and database are examples.
+
+5. Update permissions and access
+
+a) In the postgresql.conf file search the following lines and uncomment:
+
+    # vim /var/lib/pgsql/data/postgresql.conf
+
+    listen_addresses = 'localhost'
+    port = 5432
+
+b) In the pg_hba.conf file search the following lines and leave them as:
+
+    # vim /var/lib/pgsql/data/pg_hba.conf
+
+    local   all             all                              md5
+    host    all             all             127.0.0.1/32     md5
+    host    all             all             ::1/128          md5
+
+6 Restart the postgresql service. Done.
+
+More information:
+https://fedoraproject.org/wiki/PostgreSQL
+http://www.if-not-true-then-false.com/2012/install-postgresql-on-fedora-centos-red-hat-rhel/
+
+## Debian / Ubuntu Linux
+TODO
+
+## OS X
+TODO
