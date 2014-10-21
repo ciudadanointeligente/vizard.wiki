@@ -26,8 +26,8 @@ b) Manual.
 
 4. Create the username
 
-    # su - postgres
-    $ psql
+    `# su - postgres
+    $ psql`
 
 In the postgresql console type...
 
@@ -36,7 +36,7 @@ In the postgresql console type...
     CREATE DATABASE vizard_development OWNER vizard;
     ALTER ROLE vizard WITH CREATEDB;
 
-* NOTE: the username, password and database are examples.
+_NOTE: the username, password and database are examples._
 
 5. Update permissions and access
 
@@ -58,8 +58,10 @@ b) In the pg_hba.conf file search the following lines and leave them as:
 6 Restart the postgresql service. Done.
 
 More information:
-https://fedoraproject.org/wiki/PostgreSQL
-http://www.if-not-true-then-false.com/2012/install-postgresql-on-fedora-centos-red-hat-rhel/
+
+[PostgreSQL - FedoraProject](https://fedoraproject.org/wiki/PostgreSQL)
+
+[Install PostgreSQL 9.3 on Fedora 20/19, CentOS/RHEL/SL 7/6.5/5.11](http://www.if-not-true-then-false.com/2012/install-postgresql-on-fedora-centos-red-hat-rhel/)
 
 ## Debian / Ubuntu Linux
 TODO
