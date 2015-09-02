@@ -3,7 +3,7 @@ How to install the project.
 
 ## Fedora / CentOS / Red Hat Linux / OpenSUSE
 
-### How to install PostgreSQL
+### Install PostgreSQL
 
 1. First, the following system requirements.
 
@@ -33,7 +33,6 @@ In the postgresql console type...
 
     \password postgres //it's recommended set a password
     CREATE USER vizard WITH PASSWORD 'machi';
-    CREATE DATABASE vizard_development OWNER vizard;
     ALTER ROLE vizard WITH CREATEDB;
 
 _NOTE: the username, password and database are examples._
@@ -55,7 +54,27 @@ b) In the pg_hba.conf file search the following lines and leave them as:
     host    all             all             127.0.0.1/32     md5
     host    all             all             ::1/128          md5
 
-6 Restart the postgresql service. Done.
+6 Restart the postgresql service.
+
+    `sudo systemctl restart postgresql`
+
+### Run the project
+
+1 On the first run, create database.
+
+    `rake db:setup`
+
+2 Run the server
+
+    `rails server`
+
+or alternatively for development with automatic test running
+
+    `guard`
+
+3 Browse the site! By typing in the following url on your browser `localhost:3000`
+
+Done.
 
 More information:
 
