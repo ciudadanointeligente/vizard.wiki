@@ -83,7 +83,32 @@ More information:
 [Install PostgreSQL 9.3 on Fedora 20/19, CentOS/RHEL/SL 7/6.5/5.11](http://www.if-not-true-then-false.com/2012/install-postgresql-on-fedora-centos-red-hat-rhel/)
 
 ## Debian / Ubuntu Linux
-TODO
+
+### PostgreSQL
+
+`sudo apt-get update`
+
+`sudo apt-get install postgresql postgresql-contrib`
+
+[More info](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-14-04)
+
+### Run the project
+
+1.- On the first run, create database.
+
+    `rake db:setup`
+
+2.- Run the server
+
+    `rails server`
+
+or alternatively for development with automatic test running
+
+    `guard`
+
+3.- Browse the site! By typing in the following url on your browser `localhost:3000`
+
+Done.
 
 ## OS X
 TODO
